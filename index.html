@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mtaa Eats — Nairobi Street Food</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E63B2E;
+    --yellow: #F5C518;
+    --green: #1A6B3C;
+    --dark: #0D0D0D;
+    --cream: #F5F0E8;
+    --orange: #F07D1A;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 20px; height: 20px;
+    background: var(--yellow);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+    transition: transform 0.1s ease;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(245,197,24,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--yellow);
+    letter-spacing: 3px;
+  }
+
+  .nav-logo span { color: var(--red); }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+
+  .nav-cta {
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: 2px;
+  }
+  .nav-cta:hover { background: var(--orange); color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 3rem;
+    padding-top: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(230,59,46,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(245,197,24,0.06) 0%, transparent 50%);
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(245,197,24,0.1);
+    border: 1px solid rgba(245,197,24,0.3);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 1.5rem;
+    width: fit-content;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--yellow);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 8rem);
+    line-height: 0.9;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-title .line-red { color: var(--red); display: block; }
+  .hero-title .line-yellow { color: var(--yellow); display: block; }
+  .hero-title .line-white { color: var(--cream); display: block; }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.7);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    padding: 1rem 2.5rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: none;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--orange); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    padding: 1rem 2.5rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid rgba(245,240,232,0.3);
+    cursor: none;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: fadeIn 1s 0.4s ease both;
+  }
+
+  .hero-img-wrap {
+    width: 420px; height: 520px;
+    position: relative;
+  }
+
+  .hero-img-bg {
+    position: absolute;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--red) 0%, var(--orange) 50%, var(--yellow) 100%);
+    border-radius: 2px;
+    transform: rotate(3deg);
+  }
+
+  .hero-img-main {
+    position: absolute;
+    inset: 0;
+    background: #1a1a1a;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8rem;
+    overflow: hidden;
+  }
+
+  .hero-food-emoji {
+    font-size: 10rem;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 20px 40px rgba(230,59,46,0.4));
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    background: var(--yellow);
+    color: var(--dark);
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    text-align: center;
+    line-height: 1.2;
+    animation: spin 10s linear infinite;
+    z-index: 2;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 3rem; left: 3rem;
+    display: flex; gap: 3rem;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--yellow);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    background: var(--red);
+    padding: 1rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 20s linear infinite;
+  }
+
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 4px;
+    padding: 0 2rem;
+    color: var(--yellow);
+  }
+
+  .marquee-dot {
+    color: var(--white);
+    padding: 0 0.5rem;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* MENU SECTION */
+  .menu-section {
+    padding: 8rem 3rem;
+    position: relative;
+  }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .section-tag::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(245,197,24,0.2);
+    max-width: 60px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 6rem);
+    line-height: 0.95;
+    margin-bottom: 4rem;
+  }
+
+  .menu-tabs {
+    display: flex; gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    padding: 0.6rem 1.5rem;
+    border: 1px solid rgba(245,240,232,0.2);
+    background: transparent;
+    color: rgba(245,240,232,0.5);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.2s;
+  }
+
+  .tab.active, .tab:hover {
+    background: var(--yellow);
+    color: var(--dark);
+    border-color: var(--yellow);
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .menu-card {
+    background: #111;
+    border: 1px solid rgba(245,240,232,0.08);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: none;
+  }
+
+  .menu-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(230,59,46,0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .menu-card:hover { border-color: rgba(245,197,24,0.3); transform: translateY(-4px); }
+  .menu-card:hover::before { opacity: 1; }
+
+  .menu-card-emoji { font-size: 3rem; margin-bottom: 1rem; display: block; }
+
+  .menu-card-img {
+    width: calc(100% + 4rem);
+    height: 180px;
+    object-fit: cover;
+    margin: -2rem -2rem 1.5rem -2rem;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .menu-card:hover .menu-card-img { transform: scale(1.05); }
+
+  .menu-card-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 0.5rem;
+  }
+
+  .menu-card-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    flex: 1;
+  }
+
+  .menu-card-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--yellow);
+  }
+
+  .menu-card-desc {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .menu-card-tag {
+    display: inline-block;
+    background: rgba(230,59,46,0.15);
+    border: 1px solid rgba(230,59,46,0.3);
+    color: var(--red);
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.2rem 0.7rem;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .menu-card-tag.spicy { background: rgba(240,125,26,0.15); border-color: rgba(240,125,26,0.3); color: var(--orange); }
+  .menu-card-tag.popular { background: rgba(26,107,60,0.15); border-color: rgba(26,107,60,0.3); color: #4CAF50; }
+
+  /* VIBE SECTION */
+  .vibe-section {
+    padding: 8rem 3rem;
+    background: var(--cream);
+    color: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .vibe-section .section-tag { color: var(--red); }
+  .vibe-section .section-tag::after { background: rgba(230,59,46,0.2); }
+
+  .vibe-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .vibe-text p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: rgba(13,13,13,0.7);
+    margin-bottom: 1.5rem;
+  }
+
+  .vibe-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .vibe-feature {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .vibe-feature-icon {
+    width: 36px; height: 36px;
+    background: var(--red);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .vibe-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .vibe-card {
+    background: var(--dark);
+    color: var(--cream);
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+
+  .vibe-card-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--yellow);
+    display: block;
+  }
+
+  .vibe-card-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'Space Mono', monospace;
+    color: rgba(245,240,232,0.6);
+  }
+
+  .vibe-card:nth-child(2) { margin-top: 2rem; }
+  .vibe-card:nth-child(4) { margin-top: -2rem; }
+
+  /* LOCATION */
+  .location-section {
+    padding: 8rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .location-map {
+    background: #111;
+    border: 1px solid rgba(245,240,232,0.08);
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .map-pin { font-size: 4rem; animation: bounce 2s ease-in-out infinite; }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .map-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--yellow);
+    margin-top: 1rem;
+    letter-spacing: 3px;
+  }
+
+  .map-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.4);
+    margin-top: 0.5rem;
+  }
+
+  .map-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(245,197,24,0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(245,197,24,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .hours-grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(245,240,232,0.08);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+  }
+
+  .hours-day { color: rgba(245,240,232,0.5); text-transform: uppercase; letter-spacing: 1px; }
+  .hours-time { color: var(--yellow); font-weight: 700; }
+  .hours-closed { color: var(--red); }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: var(--red);
+    padding: 8rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '🍖';
+    position: absolute;
+    font-size: 20rem;
+    opacity: 0.05;
+    top: 50%; left: 10%;
+    transform: translateY(-50%);
+  }
+
+  .cta-section::after {
+    content: '🌽';
+    position: absolute;
+    font-size: 20rem;
+    opacity: 0.05;
+    top: 50%; right: 10%;
+    transform: translateY(-50%);
+  }
+
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 7rem);
+    line-height: 0.9;
+    color: var(--yellow);
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 3rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #050505;
+    padding: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(245,240,232,0.06);
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--yellow);
+    letter-spacing: 3px;
+  }
+
+  .footer-logo span { color: var(--red); }
+
+  .footer-copy {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(245,240,232,0.3);
+  }
+
+  .footer-socials { display: flex; gap: 1.5rem; }
+  .footer-social {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(245,240,232,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    cursor: none;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .footer-social:hover { border-color: var(--yellow); background: var(--yellow); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(40px); transition: all 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mtaa<span>Eats</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#vibe">Our Vibe</a></li>
+    <li><a href="#location">Find Us</a></li>
+    <li><a href="https://wa.me/254797512197?text=Hey%20MtaaEats!%20I%27d%20like%20to%20place%20an%20order%20%F0%9F%94%A5" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">🔥 Now Open in Nairobi</div>
+    <h1 class="hero-title">
+      <span class="line-red">Real</span>
+      <span class="line-yellow">Nairobi</span>
+      <span class="line-white">Flavours</span>
+    </h1>
+    <p class="hero-desc">
+      Street food the way mama made it. No shortcuts, no pretense —
+      just the raw, smoky, bold taste of Nairobi's finest mtaa cuisine.
+    </p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">View Menu</a>
+      <a href="https://wa.me/254797512197?text=Hey%20MtaaEats!%20I%27d%20like%20to%20place%20an%20order%20%F0%9F%94%A5" class="btn-outline">Order Now</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <div class="hero-img-bg"></div>
+      <div class="hero-img-main">
+        <span class="hero-food-emoji">🍖</span>
+      </div>
+      <div class="hero-badge">OPEN<br>DAILY<br>10AM–11PM</div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">12+</span>
+      <span class="stat-label">Menu Items</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">5K+</span>
+      <span class="stat-label">Happy Customers</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">3</span>
+      <span class="stat-label">Locations</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">NYAMA CHOMA</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">SMOCHA</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">MUKIMO</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">MANDAZI</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">PILAU</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">CHAPATI MADONDO</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">MAYAI PASUA</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">FRIED FISH</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">OMENA</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">MAHINDI CHOMA</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">NYAMA CHOMA</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">SMOCHA</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">MUKIMO</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">MANDAZI</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">PILAU</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">CHAPATI MADONDO</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">MAYAI PASUA</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">FRIED FISH</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">OMENA</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">MAHINDI CHOMA</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-tag reveal">Our Menu</div>
+  <h2 class="section-title reveal">What's<br><span style="color:var(--red)">Cooking</span></h2>
+
+  <div class="menu-tabs reveal">
+    <button class="tab active" onclick="filterMenu('all', this)">All</button>
+    <button class="tab" onclick="filterMenu('grills', this)">Grills 🔥</button>
+    <button class="tab" onclick="filterMenu('mains', this)">Mains 🍛</button>
+    <button class="tab" onclick="filterMenu('snacks', this)">Snacks 🌽</button>
+    <button class="tab" onclick="filterMenu('drinks', this)">Drinks 🥤</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+    <div class="menu-card reveal" data-cat="grills">
+      <img class="menu-card-img" src="https://lowcarbafrika.com/wp-content/uploads/2020/09/nyama-choma-1.jpg" alt="Nyama Choma" onerror="this.style.display='none'">
+      <div class="menu-card-top">
+        <span class="menu-card-name">Nyama Choma</span>
+        <span class="menu-card-price">KES 650</span>
+      </div>
+      <p class="menu-card-desc">Slow-roasted goat or beef, charcoal-grilled to perfection. Served with kachumbari and ugali.</p>
+      <span class="menu-card-tag popular">🔥 Most Popular</span>
+    </div>
+    <div class="menu-card reveal" data-cat="grills">
+      <img class="menu-card-img" src="https://i.pinimg.com/originals/4a/2b/3c/4a2b3c8e9d1f6a7b8c9d0e1f2a3b4c5d.jpg" alt="Mahindi Choma" onerror="this.style.fontSize='3rem';this.outerHTML='<span class=menu-card-emoji>🌽</span>'">
+      <div class="menu-card-top">
+        <span class="menu-card-name">Mahindi Choma</span>
+        <span class="menu-card-price">KES 80</span>
+      </div>
+      <p class="menu-card-desc">Charcoal-roasted maize with lemon, salt and chili. The ultimate Nairobi street snack.</p>
+      <span class="menu-card-tag spicy">🌶 Spicy Option</span>
+    </div>
+    <div class="menu-card reveal" data-cat="mains">
+      <img class="menu-card-img" src="https://www.zambodkitchen.com/wp-content/uploads/2021/03/Kenyan-Pilau-Rice.jpg" alt="Pilau" onerror="this.style.display='none'">
+      <div class="menu-card-top">
+        <span class="menu-card-name">Pilau ya Mtaa</span>
+        <span class="menu-card-price">KES 250</span>
+      </div>
+      <p class="menu-card-desc">Fragrant spiced rice with tender beef, slow cooked with whole spices. Served with kachumbari.</p>
+      <span class="menu-card-tag popular">🔥 Fan Favourite</span>
+    </div>
+    <div class="menu-card reveal" data-cat="mains">
+      <img class="menu-card-img" src="https://afrolems.com/wp-content/uploads/2016/03/Ugali-and-Sukuma-Wiki.jpg" alt="Ugali Sukuma" onerror="this.style.display='none'">
+      <div class="menu-card-top">
+        <span class="menu-card-name">Ugali na Sukuma</span>
+        <span class="menu-card-price">KES 150</span>
+      </div>
+      <p class="menu-card-desc">Classic white maize ugali served with stewed sukuma wiki and your choice of protein.</p>
+      <span class="menu-card-tag">🇰🇪 Classic</span>
+    </div>
+    <div class="menu-card reveal" data-cat="mains">
+      <img class="menu-card-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Githeri.jpg/640px-Githeri.jpg" alt="Githeri" onerror="this.style.display='none'">
+      <div class="menu-card-top">
+        <span class="menu-card-name">Githeri Special</span>
+        <span class="menu-card-price">KES 180</span>
+      </div>
+      <p class="menu-card-desc">Hearty mix of maize and beans, slow cooked with tomatoes, onions and secret spices.</p>
+      <span class="menu-card-tag">🇰🇪 Classic</span>
+    </div>
+    <div class="menu-card reveal" data-cat="mains">
+      <img class="menu-card-img" src="https://instapilau.co.ke/wp-content/uploads/2021/02/chapati-madondo.jpg" alt="Chapati Madondo" onerror="this.style.display='none'">
+      <div class="menu-card-top">
+        <span class="menu-card-name">Chapati Madondo</span>
+        <span class="menu-card-price">KES 120</span>
+      </div>
+      <p class="menu-card-desc">Soft layered chapati served with hearty stewed beans cooked in tomatoes, onions and spices. Pure comfort food.</p>
+      <span class="menu-card-tag popular">🔥 Street Favourite</span>
+    </div>
+    <div class="menu-card reveal" data-cat="snacks">
+      <img class="menu-card-img" src="https://www.standardmedia.co.ke/evewoman/wp-content/uploads/2019/09/smocha.jpg" alt="Smocha" onerror="this.style.display='none'">
+      <div class="menu-card-top">
+        <span class="menu-card-name">Smocha</span>
+        <span class="menu-card-price">KES 100</span>
+      </div>
+      <p class="menu-card-desc">Nairobi's legendary street snack — smoky sausage wrapped in crispy chapati. Quick, bold and addictive.</p>
+      <span class="menu-card-tag popular">🔥 Must Try</span>
+    </div>
+    <div class="menu-card reveal" data-cat="snacks">
+      <img class="menu-card-img" src="https://toasterding.com/wp-content/uploads/2022/03/mutura.jpg" alt="Mutura Chips" onerror="this.style.display='none'">
+      <div class="menu-card-top">
+        <span class="menu-card-name">Mutura Fried Chips</span>
+        <span class="menu-card-price">KES 180</span>
+      </div>
+      <p class="menu-card-desc">Crispy golden chips served alongside grilled mutura slices. The ultimate Nairobi combo platter.</p>
+      <span class="menu-card-tag spicy">🌶 Bold Combo</span>
+    </div>
+    <div class="menu-card reveal" data-cat="snacks">
+      <img class="menu-card-img" src="https://www.jocooks.com/wp-content/uploads/2022/01/mandazi-1-2.jpg" alt="Mandazi" onerror="this.style.display='none'">
+      <div class="menu-card-top">
+        <span class="menu-card-name">Mandazi (3 pcs)</span>
+        <span class="menu-card-price">KES 60</span>
+      </div>
+      <p class="menu-card-desc">Fluffy East African doughnuts, lightly spiced with cardamom. Fresh and hot every morning.</p>
+      <span class="menu-card-tag popular">☀️ Breakfast Hit</span>
+    </div>
+    <div class="menu-card reveal" data-cat="drinks">
+      <img class="menu-card-img" src="https://images.immediate.co.uk/production/volatile/sites/30/2020/08/mango-passion-fruit-juice-e1abc11.jpg" alt="Fruit Juice" onerror="this.style.display='none'">
+      <div class="menu-card-top">
+        <span class="menu-card-name">Fresh Fruit Juice</span>
+        <span class="menu-card-price">KES 120</span>
+      </div>
+      <p class="menu-card-desc">Freshly blended tropical fruits — mango, passion, watermelon or mix. No sugar added, pure Nairobi sunshine.</p>
+      <span class="menu-card-tag popular">🌴 Fresh Daily</span>
+    </div>
+    <div class="menu-card reveal" data-cat="drinks">
+      <img class="menu-card-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Dawa_cocktail.jpg/640px-Dawa_cocktail.jpg" alt="Dawa" onerror="this.style.display='none'">
+      <div class="menu-card-top">
+        <span class="menu-card-name">Dawa Cocktail</span>
+        <span class="menu-card-price">KES 200</span>
+      </div>
+      <p class="menu-card-desc">Classic Kenyan dawa with vodka, lime, honey and fresh ginger. The original Nairobi medicine.</p>
+      <span class="menu-card-tag">🍹 Signature</span>
+    </div>
+    <div class="menu-card reveal" data-cat="drinks">
+      <img class="menu-card-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Maziwa_lala.jpg/640px-Maziwa_lala.jpg" alt="Mala" onerror="this.style.display='none'">
+      <div class="menu-card-top">
+        <span class="menu-card-name">Mala ya Mtaa</span>
+        <span class="menu-card-price">KES 80</span>
+      </div>
+      <p class="menu-card-desc">Fresh fermented milk, naturally sour and creamy. The perfect companion to any mtaa meal.</p>
+      <span class="menu-card-tag">🇰🇪 Traditional</span>
+    </div>
+    <div class="menu-card reveal" data-cat="mains">
+      <div class="menu-card-top">
+        <span class="menu-card-name">Mukimo</span>
+        <span class="menu-card-price">KES 200</span>
+      </div>
+      <p class="menu-card-desc">Mashed potatoes mixed with peas, corn and green vegetables. A beloved Kikuyu classic — hearty, filling and full of soul.</p>
+      <span class="menu-card-tag">🇰🇪 Classic</span>
+    </div>
+    <div class="menu-card reveal" data-cat="snacks">
+      <div class="menu-card-top">
+        <span class="menu-card-name">Mayai Pasua</span>
+        <span class="menu-card-price">KES 50</span>
+      </div>
+      <p class="menu-card-desc">Half-boiled eggs cracked open and fried on a hot pan with kachumbari and chili. Nairobi's quickest street bite.</p>
+      <span class="menu-card-tag popular">🔥 Street Classic</span>
+    </div>
+    <div class="menu-card reveal" data-cat="grills">
+      <div class="menu-card-top">
+        <span class="menu-card-name">Fried Fish</span>
+        <span class="menu-card-price">KES 350</span>
+      </div>
+      <p class="menu-card-desc">Whole tilapia deep-fried golden and crispy. Served with ugali, kachumbari and a squeeze of lemon.</p>
+      <span class="menu-card-tag popular">🔥 Fan Favourite</span>
+    </div>
+    <div class="menu-card reveal" data-cat="grills">
+      <div class="menu-card-top">
+        <span class="menu-card-name">Omena</span>
+        <span class="menu-card-price">KES 150</span>
+      </div>
+      <p class="menu-card-desc">Sun-dried silver cyprinid fish stewed with tomatoes, onions and spices. Served with ugali. Pure Kenyan tradition.</p>
+      <span class="menu-card-tag">🇰🇪 Traditional</span>
+    </div>
+  </div>
+</section>
+
+<!-- VIBE -->
+<section class="vibe-section" id="vibe">
+  <div class="vibe-grid">
+    <div class="vibe-text">
+      <div class="section-tag reveal">Our Story</div>
+      <h2 class="section-title reveal">Born in the<br><span style="color:var(--red)">Streets</span></h2>
+      <div class="reveal">
+        <p>Mtaa Eats was born on a corner in Eastleigh with a charcoal jiko, a plastic table, and a dream. We believe that the best food doesn't come from fancy kitchens — it comes from the streets, from the hands of people who cook with love and hunger.</p>
+        <p>Every dish we serve carries the soul of Nairobi — bold, unapologetic, and deeply rooted in who we are as a people. No pretense. No fusion. Just real.</p>
+      </div>
+      <div class="vibe-features reveal">
+        <div class="vibe-feature">
+          <div class="vibe-feature-icon">🔥</div>
+          <span>Charcoal Grilled</span>
+        </div>
+        <div class="vibe-feature">
+          <div class="vibe-feature-icon">🌿</div>
+          <span>Fresh Daily</span>
+        </div>
+        <div class="vibe-feature">
+          <div class="vibe-feature-icon">🏡</div>
+          <span>Local Sourced</span>
+        </div>
+        <div class="vibe-feature">
+          <div class="vibe-feature-icon">💯</div>
+          <span>No Shortcuts</span>
+        </div>
+      </div>
+    </div>
+    <div class="vibe-right reveal">
+      <div class="vibe-card">
+        <span class="vibe-card-num">5K+</span>
+        <span class="vibe-card-label">Customers Served</span>
+      </div>
+      <div class="vibe-card">
+        <span class="vibe-card-num">8</span>
+        <span class="vibe-card-label">Years Running</span>
+      </div>
+      <div class="vibe-card">
+        <span class="vibe-card-num">12+</span>
+        <span class="vibe-card-label">Signature Dishes</span>
+      </div>
+      <div class="vibe-card">
+        <span class="vibe-card-num">3</span>
+        <span class="vibe-card-label">Nairobi Locations</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section" id="location">
+  <div>
+    <div class="section-tag reveal">Find Us</div>
+    <h2 class="section-title reveal">We're in<br><span style="color:var(--yellow)">Your Mtaa</span></h2>
+    <div class="hours-grid reveal">
+      <div class="hours-row">
+        <span class="hours-day">Mon – Fri</span>
+        <span class="hours-time">10:00 AM – 11:00 PM</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Saturday</span>
+        <span class="hours-time">9:00 AM – 12:00 AM</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Sunday</span>
+        <span class="hours-time">10:00 AM – 10:00 PM</span>
+      </div>
+    </div>
+    <div style="margin-top: 2rem;" class="reveal">
+      <p style="font-family: 'Space Mono', monospace; font-size: 0.8rem; color: rgba(245,240,232,0.5); margin-bottom: 0.5rem;">📍 Eastleigh, Nairobi CBD & Westlands</p>
+      <p style="font-family: 'Space Mono', monospace; font-size: 0.8rem; color: rgba(245,240,232,0.5); margin-bottom: 0.5rem;">📞 +254 797 512 197</p>
+      <a href="https://wa.me/254797512197?text=Hey%20MtaaEats!%20I%27d%20like%20to%20place%20an%20order%20%F0%9F%94%A5" style="font-family: 'Space Mono', monospace; font-size: 0.8rem; color: #25D366; text-decoration: none;">💬 WhatsApp to Order →</a>
+    </div>
+  </div>
+  <div class="location-map reveal">
+    <div class="map-grid"></div>
+    <span class="map-pin">📍</span>
+    <div class="map-label">Nairobi, Kenya</div>
+    <div class="map-sub">3 Locations · Open Daily</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="order">
+  <h2 class="cta-title reveal">Hungry?<br>Let's Go.</h2>
+  <p class="cta-sub reveal">Order now via WhatsApp or come find us on the street.</p>
+  <div class="reveal" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+    <a href="https://wa.me/254797512197?text=Hey%20MtaaEats!%20I%27d%20like%20to%20place%20an%20order%20%F0%9F%94%A5" class="btn-primary" style="background: var(--dark); color: var(--yellow);">💬 WhatsApp Order</a>
+    <a href="#location" class="btn-outline" style="border-color: rgba(255,255,255,0.4); color: white;">📍 Find Us</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Mtaa<span>Eats</span></div>
+  <div class="footer-copy">© 2026 MtaaEats. Built by Brian Maina · Brian.dev</div>
+  <div class="footer-socials">
+    <a class="footer-social" href="#">📘</a>
+    <a class="footer-social" href="#">📸</a>
+    <a class="footer-social" href="#">🐦</a>
+  </div>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 10 + 'px';
+    cursor.style.top = e.clientY - 10 + 'px';
+  });
+
+  // Menu filter
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
